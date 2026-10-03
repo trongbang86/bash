@@ -1,0 +1,13 @@
+# Enforce LF line endings for all text files (Python, Shell, JSON, YAML, etc.)
+* text eol=lf
+
+# Explicitly ensure binary files (images, compiled binaries, zips) are left untouched
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.tar.gz binary
+*.pyc binary
