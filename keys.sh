@@ -58,13 +58,14 @@ alias 'll.10=ll | head -10'
 alias 'll.grep=ll | grep -i'
 alias 'lll=ll | less -R'
 alias 'files.biggest=du -a . | sort -n -r | head -n 10'
-alias 'vbp=vim ~/.bash_profile'
-alias "vbpa=vim $BASH_PROFILE_AFTER"
-alias "vbpb=vim $BASH_PROFILE_BEFORE"
-alias 'vteamocil=vim ~/.teamocil'
-alias 'v.=vim .'
-alias 'vbash=vim ~/bash'
-alias 'vcbash= vim ~/custom_bash'
+alias 'vbp=nvim ~/.bash_profile'
+alias "vbpa=nvim $BASH_PROFILE_AFTER"
+alias "vbpb=nvim $BASH_PROFILE_BEFORE"
+alias 'vteamocil=nvim ~/.teamocil'
+function v() { if [ -d "${1:-.}" ]; then cd "$1" && nvim .; else nvim "$@"; fi; }
+alias 'vbash=v ~/bash'
+alias 'vcbash=v ~/custom_bash'
+alias 'vdocs=v ~/Dev/docs'
 tm.abp() { . "${BASH_DIR:-$HOME/bash}/tmux.sh"; }
 alias 'find.no.git=find . ! \( -path "*/.git*" -prune \)'
 alias 'find.smart=find . ! \( -path "*/.git*" -prune \) -and ! \( -path "*/node_modules*" -prune \) -and ! \( -path "*/bower_components*" -prune \) -and ! \( -path "*/.idea*" \) -and ! \( -path "*/build/*" \)'

@@ -21,11 +21,11 @@ except ImportError:
     HAS_PIL = False
 
 QR_MAX_BYTES = 2953
-CHUNK_SIZE = 2900  # near max — minimises number of scans
+CHUNK_SIZE = 2250  # stays under v40/ERROR_CORRECT_M byte-mode capacity (~2323B)
 
 
 def make_qr(text):
-    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_L, border=2)
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=2)
     qr.add_data(text)
     qr.make(fit=True)
     return qr
