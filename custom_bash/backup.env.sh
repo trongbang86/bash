@@ -15,6 +15,7 @@ FILES_TO_BACKUP=(
  "$HOME/.config/nvim"
  "$HOME/bash"
  "$HOME/custom_bash"
+ "$HOME/.copilot/copilot-instructions.md"
  # Prefix a path with * to flatten it (path separators become dashes):
  # "*/path/to/project/.local.env"
 )

@@ -323,3 +323,35 @@ function backup.unzip() {
   echo ""
   echo "Restore complete: $ok restored, $fail skipped."
 }
+
+# Deletes the rsync staging dir ($TMP_BACKUP) and any half-built zip parts left
+# in $TMPDIR by an interrupted backup. The next `backup` run recreates staging.
+# Usage: backup.staging.cleanup [-y]   (-y skips the confirmation prompt)
+function backup.staging.cleanup() {
+  local tmp="${TMP_BACKUP:-}"
+  case "$tmp" in
+    ""|"/"|"$HOME"|"$HOME/"|"$HOME/Dev"|"$HOME/Dev/")
+      echo "Refusing to clean unsafe TMP_BACKUP: '${tmp}'" >&2; return 1 ;;
+  esac
+
+  local leftovers=() d
+  while IFS= read -r d; do
+    [ -n "$d" ] && leftovers+=("$d")
+  done < <(find "${TMPDIR:-/tmp}" -maxdepth 2 -name 'backup_*_part*.zip' -exec dirname {} \; 2>/dev/null | sort -u)
+
+  [ -d "$tmp" ] && echo "Staging:  $tmp ($(du -sh "$tmp" 2>/dev/null | cut -f1))"
+  for d in "${leftovers[@]}"; do echo "Leftover: $d ($(du -sh "$d" 2>/dev/null | cut -f1))"; done
+  if [ ! -d "$tmp" ] && [ ${#leftovers[@]} -eq 0 ]; then
+    echo "Nothing to clean."; return 0
+  fi
+
+  if [ "$1" != "-y" ]; then
+    local confirm
+    read -rp "Delete the above? [y/N] " confirm
+    [[ "$confirm" == [yY] ]] || { echo "Aborted."; return 0; }
+  fi
+
+  [ -d "$tmp" ] && rm -rf "$tmp"
+  for d in "${leftovers[@]}"; do rm -rf "$d"; done
+  echo "Cleaned. Free space: $(df -h /System/Volumes/Data 2>/dev/null | awk 'NR==2{print $4}')"
+}

@@ -34,6 +34,7 @@ abp.qr() { python3 -m pip install --quiet qrcode pillow; }
 abp.ai() { . "$BASH_DIR/ai.sh"; call_file "$CUSTOM_BASH_DIR/ai.sh"; }
 abp.sdk() { . "$BASH_DIR/sdk.sh"; }
 abp.rust() { . "$BASH_DIR/rust.sh"; call_file "$CUSTOM_BASH_DIR/rust.sh"; }
+abp.setup() { bash "$BASH_DIR/setup.sh" "$@"; }
 abp.macos() { . "$BASH_DIR/macos.sh"; }
 abp.temporal() { . "$BASH_DIR/temporal.sh"; }
 abp.backup() { call_file "$CUSTOM_BASH_DIR/backup.env.sh"; . "$BASH_DIR/backup.sh"; }

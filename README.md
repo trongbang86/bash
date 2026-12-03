@@ -40,6 +40,14 @@ checkout.
 `abp.tmux`, `abp.sftp`, `abp.aws`, or `abp.ssh` on demand. `abp.all`
 loads all available groups.
 
+## Prerequisite installer
+
+`abp.setup` runs `setup.sh`, which detects macOS or Ubuntu/Debian, skips what
+is already installed, installs mandatory tools without prompting, and shows a
+tick-box list for nice-to-have tools. Each item is labelled by group (`nvim`,
+`bash`). Flags: `--dry-run`, `--all-optional`, `--no-optional`,
+`--group nvim|bash`. Add items to the `ITEMS` table in `setup.sh`.
+
 ## Platform layer
 
 `platform.sh` provides:
